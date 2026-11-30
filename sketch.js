@@ -76,6 +76,7 @@ function setup() {
   reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   resetScene(false); // the starting scene, without overwriting what was remembered
   loadSettings();
+  showSharedTitle();
   wireDock();
   syncDock();
   background(...BACKGROUND);
@@ -232,6 +233,13 @@ function saveSettings() {
   } catch (e) {
     /* storage unavailable */
   }
+}
+
+// A link can carry a title for the scene, e.g. ?title=My%20universe, shown in the guide.
+function showSharedTitle() {
+  const title = new URLSearchParams(location.search).get('title');
+  if (!title) return;
+  document.getElementById('status').innerHTML = '<strong>' + title + '</strong>';
 }
 
 function loadSettings() {
