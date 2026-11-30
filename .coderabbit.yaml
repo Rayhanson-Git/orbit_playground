@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+#
+# Orbit Playground: a single-page p5.js sketch (orbiters, shapes, palettes, kaleidoscope). Static site, no
+# server, no accounts.
+# Reviews are limited to breaking bugs and serious, realistically exploitable security problems.
+
+language: en-US
+
+reviews:
+  profile: chill
+  poem: false
+  auto_review:
+    enabled: true
+
+  # Not reviewed: lockfiles, build output, generated and vendored code, images and other assets.
+  path_filters:
+    - "!design/package-lock.json"
+    - "!node_modules/**"
+    - "!assets/**"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.jpeg"
+    - "!**/*.gif"
+    - "!**/*.webp"
+    - "!**/*.avif"
+    - "!**/*.ico"
+    - "!**/*.icns"
+    - "!**/*.tiff"
+    - "!**/*.bmp"
+    - "!**/*.svg"
+    - "!**/*.mp3"
+    - "!**/*.wav"
+    - "!**/*.m4a"
+    - "!**/*.ogg"
+    - "!**/*.mp4"
+    - "!**/*.webm"
+    - "!**/*.mov"
+    - "!**/*.pdf"
+    - "!**/*.docx"
+    - "!**/*.pptx"
+    - "!**/*.woff"
+    - "!**/*.woff2"
+    - "!**/*.ttf"
+    - "!**/*.otf"
+
+  path_instructions:
+    - path: "**/*"
+      instructions: |-
+        Comment ONLY on:
+        (1) Bugs that break or will break the system: build failures, crashes, panics, data corruption,
+        deadlocks, wrong results, swallowed errors that hide failures.
+        (2) Serious, realistically exploitable security vulnerabilities that could harm users or the owner:
+        SQL/command/code injection, XSS, broken authentication or access control, exposed or hardcoded secrets,
+        path traversal, SSRF, unsafe deserialization, remote code execution, or anything that lets an attacker
+        steal, change or delete data or take over the system.
+        Stay SILENT on: style, naming, formatting, docs, refactors, performance nitpicks, 'consider'
+        suggestions, generic best practices, theoretical issues with no realistic attack path, and features that
+        collect, record or store data (audio, voice, camera, images, files, memories, logs) when that is what
+        the feature is for. If a finding would not break the system and could not realistically be exploited to
+        hurt someone, do not post it.
+
+    - path: "sketch.js"
+      instructions: |-
+        The whole sketch. The only outside input is the mouse, touch, keyboard and one localStorage entry. Flag:
+        - The saved state parsed from localStorage and used without validation, so a corrupted value crashes the
+          sketch on load or selects a palette, shape or symmetry that does not exist.
+        - Orbiter arrays or link calculations that grow without a bound and freeze the tab.
+        - An exception inside draw() or an input handler: it stops the sketch for good.
+        - Touch and pointer handling that leaves the dock or the canvas unusable on phones.
+
+    - path: "**/index.html"
+      instructions: |-
+        Page shell. p5.js is loaded from jsDelivr with a pinned version. Flag a script loaded unpinned or from a
+        host the owner does not control (that is third-party code running in the page), inline scripts that use
+        data from the URL, and a meta refresh or redirect whose target is not one of the owner's own addresses.
+
+    - path: "design/**"
+      instructions: |-
+        A local script that draws the repository's artwork. It is not part of the deployed sketch. Flag only
+        code that makes it throw.
+
+    - path: "**/*.{js,mjs}"
+      instructions: |-
+        JavaScript and TypeScript. Flag:
+        - Promises whose rejection is never handled where that crashes the page or silently drops work.
+        - XSS: innerHTML, insertAdjacentHTML, document.write or dangerouslySetInnerHTML given anything that is
+          not a fixed string.
+        - Injection of untrusted text into URLs, CSS selectors, shell commands or file paths.
+        - eval, new Function, or setTimeout/setInterval called with a string.
